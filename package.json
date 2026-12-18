@@ -1,0 +1,13 @@
+{
+  "name": "before-you-tap",
+  "version": "1.0.0",
+  "description": "See the red flags before you trust a message. On-device scam message and link checker (English + Vietnamese).",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "build": "node build-single-file.mjs",
+    "start": "npx --yes serve ."
+  },
+  "engines": { "node": ">=18" }
+}

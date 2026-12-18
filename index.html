@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Privacy lock: this page is not allowed to send data anywhere. -->
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Before You Tap — see the red flags before you trust a message</title>
+  <meta name="description" content="Paste a suspicious text, email or chat message and see every red flag, explained. Works in English and Vietnamese. Runs 100% on your device.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 512 512" aria-hidden="true">
+          <rect width="512" height="512" rx="112" fill="#1b3a66"/>
+          <path d="M120 136h272a40 40 0 0 1 40 40v152a40 40 0 0 1-40 40H236l-76 60v-60h-40a40 40 0 0 1-40-40V176a40 40 0 0 1 40-40z" fill="#fff"/>
+          <path d="M222 186v140" stroke="#1b3a66" stroke-width="18" stroke-linecap="round"/>
+          <path d="M231 190h92l-22 34 22 34h-92z" fill="#f04438"/>
+        </svg>
+        <div>
+          <h1 class="name">Before You Tap</h1>
+          <p class="tagline" data-i18n="tagline">See the red flags before you trust a message.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" class="seg-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="seg-btn" data-lang-btn="vi" aria-pressed="false" lang="vi">VI</button>
+        </div>
+        <button type="button" class="icon-btn" id="bigText" aria-pressed="false" data-i18n-title="bigText" title="Larger text">
+          <span aria-hidden="true">A<span class="big-a">A</span></span>
+          <span class="sr" data-i18n="bigText">Larger text</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button type="button" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="true" data-i18n="tabCheck">Check</button>
+      <button type="button" role="tab" id="tab-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1" data-i18n="tabPractice">Practice</button>
+      <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-i18n="tabAbout">How it works</button>
+    </div>
+
+    <!-- CHECK -->
+    <section id="panel-check" role="tabpanel" aria-labelledby="tab-check">
+      <div class="card input-card">
+        <label for="msg" class="input-label" data-i18n="inputLabel">Paste a text, email or chat message you’re not sure about</label>
+        <textarea id="msg" rows="6" spellcheck="false" autocomplete="off" data-i18n-placeholder="placeholder" placeholder="e.g. “Your account has been locked. Verify now: …”"></textarea>
+        <div class="row">
+          <button type="button" class="btn primary" id="checkBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <span data-i18n="btnCheck">Check message</span>
+          </button>
+          <button type="button" class="btn" id="pasteBtn" data-i18n="btnPaste">Paste</button>
+          <button type="button" class="btn ghost" id="clearBtn" data-i18n="btnClear">Clear</button>
+        </div>
+        <p class="privacy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span data-i18n="privacyNote">Checked on your device. Nothing is uploaded.</span>
+        </p>
+        <p class="hint" id="pasteHint" hidden data-i18n="pasteHint">Long-press the box and choose Paste.</p>
+      </div>
+
+      <div class="examples">
+        <span class="examples-label" data-i18n="examplesLabel">No message handy? Try an example:</span>
+        <div class="chips" id="exampleChips"></div>
+      </div>
+
+      <div id="results" class="results" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
+      <div id="practice"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <div class="card prose" data-lang="en">
+        <h2>How Before You Tap works</h2>
+        <ol class="steps">
+          <li><strong>Reads the words.</strong> Over 25 red-flag patterns used in real scams — requests for one-time codes, “safe accounts”, fake deliveries, task-job offers, threats, secrecy — in English and Vietnamese, with or without accents. It knows the difference between <em>“send us the code”</em> and <em>“never share this code”</em>.</li>
+          <li><strong>Inspects every link.</strong> It finds where a link really goes, catches brand names hidden in the wrong place (<code>paypal.secure-login.top</code>), look-alike spellings (<code>paypa1</code>, <code>vietcornbank</code>), letters borrowed from other alphabets, raw IP addresses, link shorteners and website endings often used by scammers.</li>
+          <li><strong>Explains and advises.</strong> Every warning comes with a plain-language reason and a clear next step, so you learn the pattern — not just the answer.</li>
+        </ol>
+        <h2>Private by design</h2>
+        <p>Everything happens inside your browser. The page carries a security rule (<code>Content-Security-Policy: connect-src 'none'</code>) that blocks it from sending anything over the internet — so your messages can’t leave your device, even by accident. After the first visit it also works offline, and you can add it to your home screen like an app.</p>
+        <h2>What it can’t do</h2>
+        <p>Before You Tap looks for known patterns. New tricks can slip through, so it never calls a message “safe”. If a message asks for money, codes or personal details, contact the organisation through its official app or a number you already trust.</p>
+        <h2>Report scams</h2>
+        <ul>
+          <li><strong>US &amp; UK:</strong> forward the scam text to <strong>7726</strong> (free). In the US you can also report at ReportFraud.ftc.gov.</li>
+          <li><strong>Vietnam:</strong> text <strong>S [sender’s number] [content]</strong> to <strong>156</strong> or <strong>5656</strong>, or report online at canhbao.khonggianmang.vn.</li>
+        </ul>
+      </div>
+      <div class="card prose" data-lang="vi" lang="vi" hidden>
+        <h2>Before You Tap hoạt động thế nào</h2>
+        <ol class="steps">
+          <li><strong>Đọc nội dung.</strong> Hơn 25 dấu hiệu lừa đảo thường gặp — đòi mã OTP, “tài khoản an toàn”, giao hàng giả, việc nhẹ lương cao, đe dọa, bắt giữ bí mật — bằng tiếng Việt và tiếng Anh, có dấu hay không dấu đều nhận ra. App phân biệt được <em>“gửi mã cho chúng tôi”</em> với <em>“không chia sẻ mã cho ai”</em>.</li>
+          <li><strong>Soi từng đường link.</strong> Tìm điểm đến thật của link, phát hiện tên thương hiệu đặt sai chỗ (<code>paypal.secure-login.top</code>), tên miền nhái (<code>paypa1</code>, <code>vietcornbank</code>), chữ cái mượn từ bảng chữ khác, địa chỉ IP, link rút gọn và các đuôi tên miền hay bị lạm dụng.</li>
+          <li><strong>Giải thích và hướng dẫn.</strong> Mỗi cảnh báo đều có lý do dễ hiểu và việc cần làm tiếp theo, để bạn nhớ được chiêu trò chứ không chỉ biết kết quả.</li>
+        </ol>
+        <h2>Riêng tư tuyệt đối</h2>
+        <p>Mọi thứ chạy ngay trong trình duyệt của bạn. Trang web có quy tắc bảo mật (<code>Content-Security-Policy: connect-src 'none'</code>) chặn mọi kết nối ra internet — tin nhắn của bạn không thể rời khỏi máy, kể cả do lỗi. Sau lần mở đầu tiên, app dùng được cả khi không có mạng và có thể thêm vào màn hình chính như một ứng dụng.</p>
+        <h2>Giới hạn</h2>
+        <p>Before You Tap tìm các dấu hiệu đã biết. Chiêu mới vẫn có thể lọt qua, nên app không bao giờ khẳng định tin nhắn “an toàn”. Nếu tin nhắn đòi tiền, mã OTP hay thông tin cá nhân, hãy liên hệ đơn vị qua ứng dụng chính thức hoặc số điện thoại bạn đã biết chắc.</p>
+        <h2>Tố cáo lừa đảo</h2>
+        <ul>
+          <li><strong>Việt Nam:</strong> soạn <strong>S [số gửi] [nội dung]</strong> gửi <strong>156</strong> hoặc <strong>5656</strong>, hoặc báo cáo tại canhbao.khonggianmang.vn.</li>
+          <li><strong>Mỹ và Anh:</strong> chuyển tiếp tin nhắn tới <strong>7726</strong> (miễn phí).</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p data-i18n="footer">Runs entirely in your browser — nothing you paste leaves your device. Made for GenHacks 2026 · Open source (MIT).</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="analyzer.js"></script>
+  <script src="samples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
